@@ -5,7 +5,6 @@
 
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { Bot } from 'lucide-react';
 import { PROFILE, type PageId, type PortfolioProject } from './data/portfolioData';
 import { Navbar } from './components/Navbar';
 import { HomeView } from './components/HomeView';
@@ -15,26 +14,16 @@ import { ConceptSitemapView } from './components/ConceptSitemapView';
 import { ContactView } from './components/ContactView';
 import { ProjectModal } from './components/ProjectModal';
 import { CvModal } from './components/CvModal';
-import { AssistantPanel } from './components/AssistantPanel';
 
 export default function App() {
   const [activePage, setActivePage] = useState<PageId>('beranda');
   const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
   const [cvModalOpen, setCvModalOpen] = useState(false);
-  const [assistantOpen, setAssistantOpen] = useState(false);
-  const [queuedPrompt, setQueuedPrompt] = useState<string | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
   const handleNavigate = (page: PageId) => {
     setActivePage(page);
     window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-  };
-
-  const handleAskAssistant = (question?: string) => {
-    if (question) {
-      setQueuedPrompt(question);
-    }
-    setAssistantOpen(true);
   };
 
   return (
@@ -61,7 +50,7 @@ export default function App() {
               onNavigate={handleNavigate}
               onSelectProject={setSelectedProject}
               onOpenCv={() => setCvModalOpen(true)}
-              onOpenAssistant={() => handleAskAssistant()}
+              onOpenAssistant={() => {}}
             />
           )}
           {activePage === 'proyek' && (
@@ -74,7 +63,7 @@ export default function App() {
           {activePage === 'kontak' && (
             <ContactView
               onOpenCv={() => setCvModalOpen(true)}
-              onOpenAssistant={() => handleAskAssistant()}
+              onOpenAssistant={() => {}}
             />
           )}
         </motion.div>
@@ -106,34 +95,14 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Floating AI Portfolio Assistant Launcher */}
-      {!assistantOpen && (
-        <button
-          type="button"
-          onClick={() => handleAskAssistant()}
-          aria-label="Buka Asisten AI Portofolio"
-          className="no-print fixed bottom-4 right-4 z-40 inline-flex h-11 w-11 cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-[#FFF8E2] bg-[#5E442E] text-xs font-semibold text-[#FFF8E2] shadow-lg transition-transform duration-150 hover:-translate-y-0.5 hover:bg-[#3E2C1D] sm:bottom-5 sm:right-5 sm:h-auto sm:w-auto sm:px-4 sm:py-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5E442E]"
-        >
-          <Bot className="h-4 w-4 text-[#FFEFB9]" aria-hidden="true" />
-          <span className="hidden sm:inline">Asisten AI</span>
-        </button>
-      )}
-
-      {/* Modals & Drawers */}
+      {/* Modals */}
       <ProjectModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
-        onAskAssistant={(q) => handleAskAssistant(q)}
+        onAskAssistant={() => {}}
       />
 
       <CvModal isOpen={cvModalOpen} onClose={() => setCvModalOpen(false)} />
-
-      <AssistantPanel
-        isOpen={assistantOpen}
-        onClose={() => setAssistantOpen(false)}
-        queuedPrompt={queuedPrompt}
-        onClearQueuedPrompt={() => setQueuedPrompt(null)}
-      />
     </div>
   );
 }
