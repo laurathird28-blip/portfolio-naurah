@@ -124,7 +124,7 @@ export function HomeView({
   const [activeFilter, setActiveFilter] = useState<ProjectCategory>('Semua');
   const [boardSearch, setBoardSearch] = useState('');
   const [activeFocusId, setActiveFocusId] = useState<(typeof FOCUS_TABS)[number]['id']>('planning');
-  const [portraitDataUrl, setPortraitDataUrl] = useState<string | null>(null);
+  const [portraitDataUrl, setPortraitDataUrl] = useState<string | null>('/assets/naurah-portrait.jpg');
   const [isEditingCard, setIsEditingCard] = useState(false);
   const [profileCard, setProfileCard] = useState<ProfileCardDraft>({ ...EDUCATION_TEMPLATE });
 
