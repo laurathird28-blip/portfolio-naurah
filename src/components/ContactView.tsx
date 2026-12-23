@@ -1,13 +1,13 @@
 import { useState } from 'react';
-import { AtSign, Bot, Check, Copy, Download, Mail, MapPin, Send } from 'lucide-react';
+import { AtSign, Check, Copy, Download, Mail, MapPin, Send } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
 interface ContactViewProps {
   onOpenCv: () => void;
-  onOpenAssistant: () => void;
+  onOpenAssistant?: () => void;
 }
 
-export function ContactView({ onOpenCv, onOpenAssistant }: ContactViewProps) {
+export function ContactView({ onOpenCv }: ContactViewProps) {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [senderName, setSenderName] = useState('');
   const [company, setCompany] = useState('');
@@ -32,7 +32,6 @@ export function ContactView({ onOpenCv, onOpenAssistant }: ContactViewProps) {
       setDraftReadyMessage(null);
       return;
     }
-
     setFormError(null);
     const subject = encodeURIComponent(
       `Peluang Magang/Kerja — ${senderName.trim()}${company.trim() ? ` (${company.trim()})` : ''}`
@@ -42,9 +41,7 @@ export function ContactView({ onOpenCv, onOpenAssistant }: ContactViewProps) {
         company.trim() ? ` dari ${company.trim()}` : ''
       }.\n\n${message.trim()}\n\nSalam hangat,\n${senderName.trim()}`
     );
-
-    const mailtoUrl = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
-    setDraftReadyMessage(mailtoUrl);
+    setDraftReadyMessage(`mailto:${PROFILE.email}?subject=${subject}&body=${body}`);
   };
 
   return (
@@ -63,7 +60,6 @@ export function ContactView({ onOpenCv, onOpenAssistant }: ContactViewProps) {
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Direct Contact Channels */}
           <div className="space-y-6 lg:col-span-5">
             <div className="rounded-2xl border-2 border-[#3E2C1D] bg-[#5E442E] p-6 text-[#FFF8E2] shadow-sm sm:p-8">
               <h2 className="font-display text-2xl font-bold text-[#FFF8E2]">
@@ -72,7 +68,6 @@ export function ContactView({ onOpenCv, onOpenAssistant }: ContactViewProps) {
               <p className="mt-1 text-xs text-[#FFEFB9]">
                 {PROFILE.fullName} ({PROFILE.nicknames.join(' / ')})
               </p>
-
               <dl className="mt-6 space-y-5 text-sm">
                 <div>
                   <dt className="font-mono text-xs text-[#BCD1DE]">Email</dt>
@@ -104,7 +99,6 @@ export function ContactView({ onOpenCv, onOpenAssistant }: ContactViewProps) {
                     </button>
                   </dd>
                 </div>
-
                 <div>
                   <dt className="font-mono text-xs text-[#BCD1DE]">Sosial Media</dt>
                   <dd className="mt-1 flex items-center gap-2 font-semibold text-[#FFF8E2]">
@@ -112,7 +106,6 @@ export function ContactView({ onOpenCv, onOpenAssistant }: ContactViewProps) {
                     <span>{PROFILE.socialHandle.replace('@', '')}</span>
                   </dd>
                 </div>
-
                 <div>
                   <dt className="font-mono text-xs text-[#BCD1DE]">Domisili</dt>
                   <dd className="mt-1 flex items-center gap-2 text-[#FFF8E2]/90">
@@ -121,7 +114,6 @@ export function ContactView({ onOpenCv, onOpenAssistant }: ContactViewProps) {
                   </dd>
                 </div>
               </dl>
-
               <div className="mt-8 flex flex-wrap gap-3 border-t border-[#FFF8E2]/20 pt-5">
                 <button
                   type="button"
@@ -131,19 +123,10 @@ export function ContactView({ onOpenCv, onOpenAssistant }: ContactViewProps) {
                   <Download className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Unduh CV</span>
                 </button>
-                <button
-                  type="button"
-                  onClick={onOpenAssistant}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#FFF8E2]/30 px-4 py-2 text-xs font-semibold text-[#FFF8E2] hover:bg-[#3E2C1D]"
-                >
-                  <Bot className="h-3.5 w-3.5 text-[#BCD1DE]" aria-hidden="true" />
-                  <span>Tanya Asisten AI</span>
-                </button>
               </div>
             </div>
           </div>
 
-          {/* Email Draft Composer */}
           <div className="rounded-2xl border-2 border-[#5E442E] bg-[#FFF8E2] p-6 shadow-xs sm:p-8 lg:col-span-7">
             <h2 className="font-display text-2xl font-bold text-[#5E442E]">
               Siapkan Pesan untuk Rekruter &amp; Kolaborasi
@@ -152,14 +135,10 @@ export function ContactView({ onOpenCv, onOpenAssistant }: ContactViewProps) {
               Susun draf pesan profesional dan buka langsung di aplikasi email Anda menuju{' '}
               <span className="font-semibold text-[#5E442E]">{PROFILE.email}</span>.
             </p>
-
             <form onSubmit={handleSubmitInquiry} className="mt-6 space-y-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label
-                    htmlFor="contact-name"
-                    className="block text-xs font-bold text-[#5E442E]"
-                  >
+                  <label htmlFor="contact-name" className="block text-xs font-bold text-[#5E442E]">
                     Nama Anda
                   </label>
                   <input
@@ -172,10 +151,7 @@ export function ContactView({ onOpenCv, onOpenAssistant }: ContactViewProps) {
                   />
                 </div>
                 <div>
-                  <label
-                    htmlFor="contact-company"
-                    className="block text-xs font-bold text-[#5E442E]"
-                  >
+                  <label htmlFor="contact-company" className="block text-xs font-bold text-[#5E442E]">
                     Perusahaan / Instansi (Opsional)
                   </label>
                   <input
@@ -188,12 +164,8 @@ export function ContactView({ onOpenCv, onOpenAssistant }: ContactViewProps) {
                   />
                 </div>
               </div>
-
               <div>
-                <label
-                  htmlFor="contact-message"
-                  className="block text-xs font-bold text-[#5E442E]"
-                >
+                <label htmlFor="contact-message" className="block text-xs font-bold text-[#5E442E]">
                   Pesan atau Detail Lowongan
                 </label>
                 <textarea
@@ -205,13 +177,11 @@ export function ContactView({ onOpenCv, onOpenAssistant }: ContactViewProps) {
                   className="mt-1.5 w-full rounded-lg border-2 border-[#5E442E]/40 bg-white px-3.5 py-2.5 text-sm text-[#5E442E] focus:border-[#5E442E] focus:outline-none"
                 />
               </div>
-
               {formError && (
                 <p role="alert" className="text-xs font-bold text-[#9F1239]">
                   {formError}
                 </p>
               )}
-
               <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="submit"
@@ -220,7 +190,6 @@ export function ContactView({ onOpenCv, onOpenAssistant }: ContactViewProps) {
                   <Send className="h-4 w-4 text-[#FFEFB9]" aria-hidden="true" />
                   <span>Buat Draf Email</span>
                 </button>
-
                 {draftReadyMessage && (
                   <a
                     href={draftReadyMessage}
